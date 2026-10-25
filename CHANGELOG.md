@@ -1,3 +1,9 @@
+## 1.0.10 2026-10-25 <code at nfrastack dot com>
+
+   ### Added
+      - Pin to nfrastack/nginx-php-fpm:8.2.1
+
+
 ## 1.0.9 2026-10-21 <code at nfrastack dot com>
 
    ### Added
