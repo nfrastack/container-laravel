@@ -1,0 +1,48 @@
+# SPDX-FileCopyrightText: © 2026 Nfrastack <code@nfrastack.com>
+#
+# SPDX-License-Identifier: MIT
+
+[init]
+name = 30-laravel
+manifest_version = 1
+run = sequential
+
+[step.laravel-worker-gate]
+[if:ENABLE_LARAVEL_WORKER!=true]
+op = service_stop
+name = 30-laravel-worker
+
+[step.laravel-dirs]
+[if:file:${NGINX_WEBROOT}/artisan=exists]
+op = create_folder
+path = ${NGINX_WEBROOT}/public
+owner = nginx:www-data
+mode = 755
+on-fail = exit
+
+[step.laravel-storage]
+[if:file:${NGINX_WEBROOT}/artisan=exists]
+op = create_folder
+path = ${NGINX_WEBROOT}/storage,${NGINX_WEBROOT}/bootstrap/cache
+owner = nginx:www-data
+mode = 775
+on-fail = exit
+
+[step.laravel-mode-production]
+[if:${LARAVEL_IMAGE_MODE,,}=prod*]
+op = env
+set = ENABLE_LOG_REDIRECTION=${ENABLE_LOG_REDIRECTION:-TRUE}
+
+[step.laravel-mode-development]
+[if:${LARAVEL_IMAGE_MODE,,}!=prod*]
+op = env
+set = ENABLE_LOG_REDIRECTION=${ENABLE_LOG_REDIRECTION:-FALSE}
+
+[step.laravel-log-redirection]
+[if:ENABLE_LOG_REDIRECTION!=false]
+[if:file:${NGINX_WEBROOT}/artisan=exists]
+op = call
+func = laravel_volatile_setup
+set = KIND=log
+on-fail = warn
+

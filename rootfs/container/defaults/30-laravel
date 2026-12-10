@@ -5,17 +5,11 @@
 DATA_PATH=${DATA_PATH:-"/data"}
 LARAVEL_INSTALL_DATA_PATH=${LARAVEL_INSTALL_DATA_PATH:-"/container/data/laravel"}
 
-if [ "${STAGE,,}" = "develop" ] ; then
-    APP_DEBUG=${APP_DEBUG:-"TRUE"}
-else
-    APP_DEBUG=${APP_DEBUG:-"FALSE"}
-fi
-
+APP_DEBUG=${APP_DEBUG:-"FALSE"}
 APP_NAME=${APP_NAME:-"Application"}
 ARTISAN_SERVE_LISTEN_IP=${ARTISAN_SERVE_LISTEN_IP:-"0.0.0.0"}
 ARTISAN_SERVE_LISTEN_PORT=${ARTISAN_SERVE_LISTEN_PORT:-"8000"}
 BROADCAST_DRIVER=${BROADCAST_DRIVER:-"log"}
-CACHE_DRIVER=${CACHE_DRIVER:-"file"}
 CONFIG_FILE=${CONFIG_FILE:-"config"}
 CONFIG_PATH=${CONFIG_PATH:-"${DATA_PATH}/config/"}
 DB_TYPE=${DB_TYPE:-"mariadb"}
@@ -49,15 +43,16 @@ LARAVEL_NPM_SETUP=${LARAVEL_NPM_SETUP:-"TRUE"}
 LOG_CHANNEL=${LOG_CHANNEL:-"stack"}
 LOG_FILE=${LOG_FILE:-"laravel.log"}
 LOG_LDAP=${LOG_LDAP:-"TRUE"}
-LOG_LEVEL=${LOG_LEVEL="INFO"}
+LOG_LEVEL=${LOG_LEVEL:-"INFO"}
 LOG_PATH=${LOG_PATH:-"/logs/laravel/"}
 MAIL_FROM_ADDRESS=${MAIL_FROM_ADDRESS:-"noreply@example.com"}
 MAIL_FROM_NAME=${MAIL_FROM_NAME:-"Example"}
 MEDIA_DISK=${MEDIA_DISK:-"media"}
+PHP_INDEX_FILE=${PHP_INDEX_FILE:-"index.php"}
+NGINX_WEBROOT=${NGINX_WEBROOT:-"/www/html"}
 REDIS_DB=${REDIS_DB:-"0"}
 REDIS_PASS=${REDIS_PASS:-"null"}
 REDIS_PORT=${REDIS_PORT:-"6379"}
-SESSION_DRIVER=${SESSION_DRIVER:-"database"}
 SESSION_LIFETIME=${SESSION_LIFETIME:-"120"}
 SETUP_TYPE=${SETUP_TYPE:-"AUTO"}
 SMTP_ENCRYPTION=${SMTP_ENCRYPTION:-"null"}
@@ -68,13 +63,13 @@ SMTP_USER=${SMTP_USER:-"null"}
 STORAGE_PATH=${STORAGE_PATH:-"${DATA_PATH}/storage/"}
 
 case "${DB_TYPE,,}" in
-    "mysql" | "mariadb")
+    mysql | mariadb)
         DB_PORT=${DB_PORT:-"3306"}
     ;;
-    "pgsql" | postgres* )
+    pgsql | postgres*)
         DB_PORT=${DB_PORT:-"5432"}
     ;;
-    sqlite* | * )
+    sqlite* | *)
         DB_PORT=""
     ;;
 esac

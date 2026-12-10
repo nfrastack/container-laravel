@@ -27,6 +27,7 @@ This repository will build a container image for running [Laravel](https://larav
 * [Maintenance](#maintenance)
   * [Shell Access](#shell-access)
 * [Support & Maintenance](#support--maintenance)
+* [Security](#security)
 * [License](#license)
 * [References](#references)
 
@@ -61,23 +62,20 @@ Example:
 
 | PHP version | Alpine Base | Tag            | Debian Base | Tag                    |
 | ----------- | ----------- | -------------- | ----------- | ---------------------- |
-| latest      | edge        | `:alpine-edge` |             |                        |
-| 8.5.x       | 3.24        | `:8.5-alpine`  | Trixie      | `:8.5-debian`          |
-| 8.4.x       | 3.24        | `:8.4-alpine`  | Trixie      | `:8.4-debian`          |
-|             |             |                | Bookworm    | `:8.4-debian_bookworm` |
-| 8.3.x       | 3.24        | `:8.3-alpine`  | Bookworm    | `:8.3-debian_trixie`   |
-|             |             |                | Trixie      | `:8.3-debian`          |
-| 8.2.x       | 3.22        | `:8.2-alpine`  | Trixie      | `:8.2-debian`          |
-|             |             |                | Bookworm    | `:8.2-debian_bookworm` |
-| 8.1.x       | 3.19        | `:8.1-alpine`  |             |                        |
-| 8.0.x       | 3.16        | `:8.0-alpine`  |             |                        |
-| 7.4.x       | 3.15        | `:7.4-alpine`  |             |                        |
+| 8.5.x       | 3.25        | `:8.5-alpine`  | Trixie      | `:8.5-debian`          |
+| 8.4.x       | 3.25        | `:8.4-alpine`  |             |                        |
+| 8.3.x       | 3.25        | `:8.3-alpine`  |             |                        |
 
 Have a look at the container registries and see what tags are available.
 
 #### Multi-Architecture Support
 
-Images are built for `amd64` by default, with optional support for `arm64` and other architectures.
+Images are built for `amd64` and `arm64`.
+
+#### Rootless Support
+
+Images run rootless two ways: With a user namespace (rootless Podman, Docker userns-remap) everything works as-is. With `--user UID:GID`, use GID `0` (eg `--user $(id -u):0`) so group writable paths stay accessible. User/Group setup is skipped automatically since you are already that UID. See [base image docs](https://github.com/nfrastack/container-base#running-as-rootless) for details.
+
 
 ### Quick Start
 
@@ -271,8 +269,10 @@ Activated when `LARAVEL_CONFIGURE_LARAVEL=TRUE`
 | `APP_DEBUG`        | Enable Laravel Debug Mode                                          | `FALSE` (prod), `TRUE` (dev) |         |
 | `BROADCAST_DRIVER` | Laravel Broadcast Driver                                           | `log`                        |         |
 | `CACHE_DRIVER`     | Laravel Cache Driver                                               | `file`                       |         |
-| `SESSION_DRIVER`   | Laravel Session Driver                                             | `file`                       |         |
+| `SESSION_DRIVER`   | Laravel Session Driver                                             | `database`                   |         |
 | `SESSION_LIFETIME` | Laravel Session Lifetime in minutes                                | `120`                        |         |
+
+These values are written to the application `.env` only when `LARAVEL_CONFIGURE_LARAVEL=TRUE`. `CACHE_DRIVER` and `SESSION_DRIVER` are not exported as container environment defaults, so values set only in `.env` apply to both web and CLI processes. Container environment variables still override `.env` when explicitly set.
 
 ### Logging Options
 
@@ -454,6 +454,10 @@ For debugging and maintenance, `bash` and `sh` are available in the container.
 
 * <https://laravel.net/>
 * <https://github.com/laravel-helpdesk/laravel/wiki/Installation-Guide>
+
+## Security
+
+Do not report security issues in the public issue tracker. See [SECURITY.md](SECURITY.md) for the private reporting channels, what is in scope, and our disclosure policy.
 
 ## License
 

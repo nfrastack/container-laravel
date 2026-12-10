@@ -1,0 +1,28 @@
+# SPDX-FileCopyrightText: © 2026 Nfrastack <code@nfrastack.com>
+#
+# SPDX-License-Identifier: MIT
+
+[if:ENABLE_LARAVEL_WORKER=TRUE]
+
+[service]
+manifest_version = 1
+command = php
+args = artisan queue:work --tries=3 --timeout=90
+user = ${NGINX_USER}
+dir = ${NGINX_WEBROOT}
+name = laravel-worker
+version_from = exec:php --version
+version_match = ([0-9]+\.[0-9]+\.[0-9]+)
+
+[restart]
+restarts = 0
+forever = true
+fatal-exits =
+on-fatal-message = Laravel worker stopped unexpectedly
+
+[log]
+type = console
+prefix = [laravel-worker]
+
+[env]
+HOME = /var/lib/nginx

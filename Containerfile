@@ -16,18 +16,22 @@ LABEL \
         org.opencontainers.image.vendor="Nfrastack <https://www.nfrastack.com>" \
         org.opencontainers.image.licenses="MIT"
 
-COPY CHANGELOG.md /usr/src/container/CHANGELOG.md
-COPY LICENSE /usr/src/container/LICENSE
-COPY README.md /usr/src/container/README.md
+COPY CHANGELOG.md LICENSE README.md build-rules /usr/src/container/
 
-ARG \
-    NODE_VERSION=24
+ARG GIT_SHA
 
 ENV \
     IMAGE_NAME=nfrastack/laravel \
     IMAGE_REPO_URL=https://github.com/nfrastack/container-laravel
 
 RUN echo "" && \
+    set -a && \
+    eval "$(nfx info)" && \
+    BUILD_ENV=" \
+                container/CONTAINER_ENABLE_SCHEDULING=TRUE \
+            " \
+            && \
+    nfx build log image && \
     BUILD_ENV=" \
                 10-nginx/NGINX_SITE_ENABLED=laravel \
                 10-nginx/NGINX_WEBROOT_SUFFIX=/public \
@@ -36,17 +40,14 @@ RUN echo "" && \
                 10-nginx/NGINX_ENABLE_EXPLOIT_PROTECTION=TRUE \
                 20-php-fpm/PHP_CREATE_SAMPLE_PHP=FALSE \
                 20-php-fpm/PHP_MODULE_ENABLE_LDAP=TRUE \
-                20-php-fpm/PHP_MODULE_ENABLE_PDO_SQLITE=TRUE \
-                20-php-fpm/PHP_MODULE_ENABLE_POSIX=TRUE \
-                20-php-fpm/PHP_MODULE_ENABLE_ZIP=TRUE \
               " \
               && \
+    nfx build log image && \
     LARAVEL_BUILD_DEPS_DEBIAN=" \
                               " \
                               && \
     LARAVEL_RUN_DEPS_DEBIAN=" \
                                 jpegoptim \
-                                nodejs \
                                 optipng \
                                 pngquant \
                             " \
@@ -56,27 +57,24 @@ RUN echo "" && \
                               && \
     LARAVEL_RUN_DEPS_ALPINE=" \
                                 jpegoptim \
-                                nodejs \
-                                npm \
                                 sed \
                                 optipng \
                                 pngquant \
-                                yarn \
                             " \
                             && \
-    source /container/base/functions/container/build && \
-    container_build_log image && \
-    package repo add node ${NODE_VERSION} && \
-    package update && \
-    package upgrade && \
-    package install \
+
+
+    nfx package update && \
+    nfx package upgrade && \
+    nfx package install \
                         LARAVEL_BUILD_DEPS \
                         LARAVEL_RUN_DEPS \
                         && \
+    php-ext install core && \
+    nfx package build node nodepkg && \
     \
-    php-ext prepare && \
-    php-ext reset && \
-    php-ext enable core && \
-    package cleanup
+    nfx package cleanup && \
+    nfx build sbom snapshot
 
 COPY rootfs/ /
+

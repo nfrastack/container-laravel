@@ -1,0 +1,60 @@
+# SPDX-FileCopyrightText: © 2026 Nfrastack <code@nfrastack.com>
+#
+# SPDX-License-Identifier: MIT
+
+[func.laravel_env_set]
+param = KEY
+param = VALUE
+
+[func.laravel_env_set.body.set]
+op = ini
+file = ${NGINX_WEBROOT%/}/.env
+key = ${KEY}
+value = ${VALUE}
+
+[func.laravel_volatile_setup]
+param = KIND
+
+[func.laravel_volatile_setup.body.log-dir]
+[if:KIND=log]
+op = create_folder
+path = ${LOG_PATH}
+owner = ${NGINX_USER}:${NGINX_GROUP}
+mode = 770
+on-fail = warn
+
+[func.laravel_volatile_setup.body.log-storage-dir]
+[if:KIND=log]
+op = create_folder
+path = ${NGINX_WEBROOT%/}/storage
+owner = ${NGINX_USER}:${NGINX_GROUP}
+mode = 775
+on-fail = warn
+
+[func.laravel_volatile_setup.body.log-storage-logs-rm]
+[if:KIND=log]
+op = exec
+command = rm -rf ${NGINX_WEBROOT%/}/storage/logs
+on-fail = warn
+
+[func.laravel_volatile_setup.body.log-storage-logs-link]
+[if:KIND=log]
+op = symlink
+src = ${LOG_PATH}
+dest = ${NGINX_WEBROOT%/}/storage/logs
+on-fail = warn
+
+[func.laravel_volatile_setup.body.log-chown-existing]
+[if:KIND=log]
+[if:file:${LOG_PATH%/}/${LOG_FILE}=exists]
+op = exec
+command = chown ${NGINX_USER}:${NGINX_GROUP} ${LOG_PATH%/}/${LOG_FILE}
+on-fail = warn
+
+[func.laravel_volatile_setup.body.logrotate]
+[if:KIND=log]
+[if:${LOG_PATH%/}!=/dev/null]
+[if:${LOG_FILE}!=/dev/null]
+op = exec
+command = nfx log rotate --register --force-overwrite --name laravel --path ${LOG_PATH%/}/${LOG_FILE} --user ${NGINX_USER} --group ${NGINX_GROUP}
+on-fail = warn

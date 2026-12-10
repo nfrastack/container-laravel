@@ -1,0 +1,336 @@
+# SPDX-FileCopyrightText: © 2026 Nfrastack <code@nfrastack.com>
+#
+# SPDX-License-Identifier: MIT
+
+[init]
+name = 91-laravel-env
+manifest_version = 1
+run = sequential
+
+[step.env-app-name]
+[if:lower(LARAVEL_CONFIGURE_LARAVEL)=true]
+[if:APP_NAME!=]
+op = call
+func = laravel_env_set
+set = KEY=APP_NAME
+set = VALUE=${APP_NAME}
+
+[step.env-app-url]
+[if:lower(LARAVEL_CONFIGURE_LARAVEL)=true]
+[if:SITE_URL!=]
+op = call
+func = laravel_env_set
+set = KEY=APP_URL
+set = VALUE=${SITE_URL}
+
+[step.env-app-env]
+[if:lower(LARAVEL_CONFIGURE_LARAVEL)=true]
+[if:STAGE!=]
+op = call
+func = laravel_env_set
+set = KEY=APP_ENV
+set = VALUE=${STAGE}
+
+[step.env-app-debug]
+[if:lower(LARAVEL_CONFIGURE_LARAVEL)=true]
+[if:APP_DEBUG!=]
+op = call
+func = laravel_env_set
+set = KEY=APP_DEBUG
+set = VALUE=${APP_DEBUG}
+
+[step.env-broadcast-driver]
+[if:lower(LARAVEL_CONFIGURE_LARAVEL)=true]
+[if:BROADCAST_DRIVER!=]
+op = call
+func = laravel_env_set
+set = KEY=BROADCAST_DRIVER
+set = VALUE=${BROADCAST_DRIVER}
+
+[step.env-cache-driver]
+[if:lower(LARAVEL_CONFIGURE_LARAVEL)=true]
+[if:CACHE_DRIVER!=]
+op = call
+func = laravel_env_set
+set = KEY=CACHE_DRIVER
+set = VALUE=${CACHE_DRIVER}
+
+[step.env-cache-driver-default]
+[if:lower(LARAVEL_CONFIGURE_LARAVEL)=true]
+[if:CACHE_DRIVER=]
+op = call
+func = laravel_env_set
+set = KEY=CACHE_DRIVER
+set = VALUE=file
+
+[step.env-media-disk]
+[if:lower(LARAVEL_CONFIGURE_LARAVEL)=true]
+[if:MEDIA_DISK!=]
+op = call
+func = laravel_env_set
+set = KEY=MEDIA_DISK
+set = VALUE=${MEDIA_DISK}
+
+[step.env-session-driver]
+[if:lower(LARAVEL_CONFIGURE_LARAVEL)=true]
+[if:SESSION_DRIVER!=]
+op = call
+func = laravel_env_set
+set = KEY=SESSION_DRIVER
+set = VALUE=${SESSION_DRIVER}
+
+[step.env-session-driver-default]
+[if:lower(LARAVEL_CONFIGURE_LARAVEL)=true]
+[if:SESSION_DRIVER=]
+op = call
+func = laravel_env_set
+set = KEY=SESSION_DRIVER
+set = VALUE=database
+
+[step.env-session-lifetime]
+[if:lower(LARAVEL_CONFIGURE_LARAVEL)=true]
+[if:SESSION_LIFETIME!=]
+op = call
+func = laravel_env_set
+set = KEY=SESSION_LIFETIME
+set = VALUE=${SESSION_LIFETIME}
+
+[step.env-log-channel]
+[if:lower(LARAVEL_CONFIGURE_LOGGING)=true]
+[if:LOG_CHANNEL!=]
+op = call
+func = laravel_env_set
+set = KEY=LOG_CHANNEL
+set = VALUE=${LOG_CHANNEL}
+
+[step.env-log-level]
+[if:lower(LARAVEL_CONFIGURE_LOGGING)=true]
+[if:LOG_LEVEL!=]
+op = call
+func = laravel_env_set
+set = KEY=LOG_LEVEL
+set = VALUE=${LOG_LEVEL}
+
+[step.env-mail-type]
+[if:lower(LARAVEL_CONFIGURE_MAIL)=true]
+[if:MAIL_TYPE!=]
+op = call
+func = laravel_env_set
+set = KEY=MAIL_TYPE
+set = VALUE=${MAIL_TYPE}
+
+[step.env-mail-from-address]
+[if:lower(LARAVEL_CONFIGURE_MAIL)=true]
+[if:MAIL_FROM_ADDRESS!=]
+op = call
+func = laravel_env_set
+set = KEY=MAIL_FROM_ADDRESS
+set = VALUE=${MAIL_FROM_ADDRESS}
+
+[step.env-mail-from-name]
+[if:lower(LARAVEL_CONFIGURE_MAIL)=true]
+[if:MAIL_FROM_NAME!=]
+op = call
+func = laravel_env_set
+set = KEY=MAIL_FROM_NAME
+set = VALUE=${MAIL_FROM_NAME}
+
+[step.env-mail-host]
+[if:lower(LARAVEL_CONFIGURE_MAIL)=true]
+[if:MAIL_HOST!=]
+op = call
+func = laravel_env_set
+set = KEY=MAIL_HOST
+set = VALUE=${MAIL_HOST}
+
+[step.env-mail-port]
+[if:lower(LARAVEL_CONFIGURE_MAIL)=true]
+[if:MAIL_PORT!=]
+op = call
+func = laravel_env_set
+set = KEY=MAIL_PORT
+set = VALUE=${MAIL_PORT}
+
+[step.env-mail-username]
+[if:lower(LARAVEL_CONFIGURE_MAIL)=true]
+[if:MAIL_USERNAME!=]
+op = call
+func = laravel_env_set
+set = KEY=MAIL_USERNAME
+set = VALUE=${MAIL_USERNAME}
+
+[step.env-mail-password]
+[if:lower(LARAVEL_CONFIGURE_MAIL)=true]
+[if:MAIL_PASSWORD!=]
+op = call
+func = laravel_env_set
+set = KEY=MAIL_PASSWORD
+set = VALUE=${MAIL_PASSWORD}
+
+[step.env-mail-encryption]
+[if:lower(LARAVEL_CONFIGURE_MAIL)=true]
+[if:MAIL_ENCRYPTION!=]
+op = call
+func = laravel_env_set
+set = KEY=MAIL_ENCRYPTION
+set = VALUE=${MAIL_ENCRYPTION}
+
+[step.env-ldap-base-dn]
+[if:lower(LARAVEL_CONFIGURE_LDAP)=true]
+[if:LDAP_BASE_DN!=]
+op = call
+func = laravel_env_set
+set = KEY=LDAP_BASE_DN
+set = VALUE=${LDAP_BASE_DN}
+
+[step.env-ldap-connection]
+[if:lower(LARAVEL_CONFIGURE_LDAP)=true]
+[if:LDAP_CONNECTION!=]
+op = call
+func = laravel_env_set
+set = KEY=LDAP_CONNECTION
+set = VALUE=${LDAP_CONNECTION}
+
+[step.env-ldap-host]
+[if:lower(LARAVEL_CONFIGURE_LDAP)=true]
+[if:LDAP_HOST!=]
+op = call
+func = laravel_env_set
+set = KEY=LDAP_HOST
+set = VALUE=${LDAP_HOST}
+
+[step.env-ldap-logging]
+[if:lower(LARAVEL_CONFIGURE_LDAP)=true]
+[if:LOG_LDAP!=]
+op = call
+func = laravel_env_set
+set = KEY=LDAP_LOGGING
+set = VALUE=${LOG_LDAP}
+
+[step.env-ldap-password]
+[if:lower(LARAVEL_CONFIGURE_LDAP)=true]
+[if:LDAP_BIND_PASS!=]
+op = call
+func = laravel_env_set
+set = KEY=LDAP_PASSWORD
+set = VALUE=${LDAP_BIND_PASS}
+
+[step.env-ldap-port]
+[if:lower(LARAVEL_CONFIGURE_LDAP)=true]
+[if:LDAP_PORT!=]
+op = call
+func = laravel_env_set
+set = KEY=LDAP_PORT
+set = VALUE=${LDAP_PORT}
+
+[step.env-ldap-ssl]
+[if:lower(LARAVEL_CONFIGURE_LDAP)=true]
+[if:LDAP_SSL!=]
+op = call
+func = laravel_env_set
+set = KEY=LDAP_SSL
+set = VALUE=${LDAP_SSL}
+
+[step.env-ldap-timeout]
+[if:lower(LARAVEL_CONFIGURE_LDAP)=true]
+[if:LDAP_TIMEOUT!=]
+op = call
+func = laravel_env_set
+set = KEY=LDAP_TIMEOUT
+set = VALUE=${LDAP_TIMEOUT}
+
+[step.env-ldap-tls]
+[if:lower(LARAVEL_CONFIGURE_LDAP)=true]
+[if:LDAP_TLS!=]
+op = call
+func = laravel_env_set
+set = KEY=LDAP_TLS
+set = VALUE=${LDAP_TLS}
+
+[step.env-ldap-username]
+[if:lower(LARAVEL_CONFIGURE_LDAP)=true]
+[if:LDAP_BIND_USER!=]
+op = call
+func = laravel_env_set
+set = KEY=LDAP_USERNAME
+set = VALUE=${LDAP_BIND_USER}
+
+[step.env-db-host]
+[if:lower(LARAVEL_CONFIGURE_DB)=true]
+[if:DB_HOST!=]
+op = call
+func = laravel_env_set
+set = KEY=DB_HOST
+set = VALUE=${DB_HOST}
+
+[step.env-db-port]
+[if:lower(LARAVEL_CONFIGURE_DB)=true]
+[if:DB_PORT!=]
+op = call
+func = laravel_env_set
+set = KEY=DB_PORT
+set = VALUE=${DB_PORT}
+
+[step.env-db-database]
+[if:lower(LARAVEL_CONFIGURE_DB)=true]
+[if:DB_NAME!=]
+op = call
+func = laravel_env_set
+set = KEY=DB_DATABASE
+set = VALUE=${DB_NAME}
+
+[step.env-db-username]
+[if:lower(LARAVEL_CONFIGURE_DB)=true]
+[if:DB_USER!=]
+op = call
+func = laravel_env_set
+set = KEY=DB_USERNAME
+set = VALUE=${DB_USER}
+
+[step.env-db-password]
+[if:lower(LARAVEL_CONFIGURE_DB)=true]
+[if:DB_PASS!=]
+op = call
+func = laravel_env_set
+set = KEY=DB_PASSWORD
+set = VALUE=${DB_PASS}
+
+[step.env-db-connection-mysql-mariadb]
+[if:lower(LARAVEL_CONFIGURE_DB)=true]
+[if:lower(DB_TYPE)=mariadb]
+op = call
+func = laravel_env_set
+set = KEY=DB_CONNECTION
+set = VALUE=mysql
+
+[step.env-db-connection-mysql-mysql]
+[if:lower(LARAVEL_CONFIGURE_DB)=true]
+[if:lower(DB_TYPE)=mysql]
+op = call
+func = laravel_env_set
+set = KEY=DB_CONNECTION
+set = VALUE=mysql
+
+[step.env-db-connection-pgsql-pgsql]
+[if:lower(LARAVEL_CONFIGURE_DB)=true]
+[if:lower(DB_TYPE)=pgsql]
+op = call
+func = laravel_env_set
+set = KEY=DB_CONNECTION
+set = VALUE=pgsql
+
+[step.env-db-connection-pgsql-postgres]
+[if:lower(LARAVEL_CONFIGURE_DB)=true]
+[if:lower(DB_TYPE)=postgres]
+op = call
+func = laravel_env_set
+set = KEY=DB_CONNECTION
+set = VALUE=pgsql
+
+[step.env-db-connection-sqlite-sqlite]
+[if:lower(LARAVEL_CONFIGURE_DB)=true]
+[if:lower(DB_TYPE)=sqlite]
+op = call
+func = laravel_env_set
+set = KEY=DB_CONNECTION
+set = VALUE=sqlite
