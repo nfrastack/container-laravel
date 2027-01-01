@@ -111,6 +111,15 @@ func = laravel_env_set
 set = KEY=LOG_LEVEL
 set = VALUE=${LOG_LEVEL}
 
+[step.env-log-file]
+[if:lower(LARAVEL_CONFIGURE_LOGGING)=true]
+[if:LOG_FILE!=]
+[if:LOG_FILE!=/dev/null]
+op = call
+func = laravel_env_set
+set = KEY=LOG_FILE
+set = VALUE=${LOG_PATH%/}/${LOG_FILE}
+
 [step.env-mail-type]
 [if:lower(LARAVEL_CONFIGURE_MAIL)=true]
 [if:MAIL_TYPE!=]

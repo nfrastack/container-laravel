@@ -45,6 +45,9 @@ LOG_FILE=${LOG_FILE:-"laravel.log"}
 LOG_LDAP=${LOG_LDAP:-"TRUE"}
 LOG_LEVEL=${LOG_LEVEL:-"INFO"}
 LOG_PATH=${LOG_PATH:-"/logs/laravel/"}
+WORKER_LOG_FILE=${WORKER_LOG_FILE:-"queue-worker.log"}
+WORKER_LOG_PATH=${WORKER_LOG_PATH:-"${LOG_PATH%/}"}
+WORKER_LOG_TYPE=${WORKER_LOG_TYPE:-"file"}
 MAIL_FROM_ADDRESS=${MAIL_FROM_ADDRESS:-"noreply@example.com"}
 MAIL_FROM_NAME=${MAIL_FROM_NAME:-"Example"}
 MEDIA_DISK=${MEDIA_DISK:-"media"}
@@ -73,3 +76,4 @@ case "${DB_TYPE,,}" in
         DB_PORT=""
     ;;
 esac
+

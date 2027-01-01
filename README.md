@@ -123,6 +123,10 @@ Below is the complete list of available options that can be used to customize yo
 | `CONFIG_FILE`                      | Filename inside `CONFIG_PATH` that the .env symlink points at                                                                                   | `config`                  |         |
 | `ENABLE_LOG_REDIRECTION`           | Redirect `storage/logs` to `${LOG_PATH}` via symlink                                                                                            | `FALSE`                   |         |
 | `LOG_PATH`                         | Persistent log directory                                                                                                                        | `/logs/laravel/`          |         |
+| `LOG_FILE`                         | Laravel application log file name inside `LOG_PATH`                                                                                             | `laravel.log`             |         |
+| `WORKER_LOG_TYPE`                  | Queue worker log type `file` `console` `both` `none` (independent of `LOG_TYPE`)                                                                 | `file`                    |         |
+| `WORKER_LOG_PATH`                  | Queue worker log directory                                                                                                                      | `${LOG_PATH}`             |         |
+| `WORKER_LOG_FILE`                  | Queue worker log file name                                                                                                                      | `queue-worker.log`        |         |
 | `ENABLE_STORAGE_REDIRECTION`       | Redirect `storage/` to `${STORAGE_PATH}` via symlink. Also gates downstream-image persistence (e.g. BookStack's uploads/themes/version-marker). | `FALSE`                   |         |
 | `STORAGE_PATH`                     | Persistent storage directory                                                                                                                    | `${DATA_PATH}/storage/`   |         |
 | `LARAVEL_IMAGE_MODE`               | `production` or `development`. See Image Mode Details below.                                                                                    | `development`             |         |
@@ -280,8 +284,9 @@ Activated when `LARAVEL_CONFIGURE_LOGGING=TRUE`
 
 | Parameter     | Description         | Default  | `_FILE` |
 | ------------- | ------------------- | -------- | ------- |
-| `LOG_CHANNEL` | Laravel Log Channel | `single` |         |
-| `LOG_LEVEL`   | Laravel Log Level   | `info`   |         |
+| `LOG_CHANNEL` | Laravel Log Channel | `stack` |         |
+| `LOG_LEVEL`   | Laravel Log Level   | `INFO`   |         |
+| `LOG_FILE`    | Laravel log file (written as `${LOG_PATH}/${LOG_FILE}`) | `laravel.log` |         |
 
 ### Mail Options
 
@@ -313,7 +318,7 @@ Activated when `LARAVEL_CONFIGURE_LDAP=TRUE`
 | `LDAP_SSL`        | Enable LDAP SSL              | `FALSE`   |         |
 | `LDAP_TLS`        | Enable LDAP TLS              | `FALSE`   |         |
 | `LDAP_TIMEOUT`    | LDAP Connection Timeout      | `5`       |         |
-| `LOG_LDAP`        | Enable LDAP Logging          | `FALSE`   |         |
+| `LOG_LDAP`        | Enable LDAP Logging          | `TRUE`    |         |
 
 #### LARAVEL_ENV_PREFIX Passthrough
 

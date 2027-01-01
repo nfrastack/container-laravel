@@ -21,8 +21,15 @@ fatal-exits =
 on-fatal-message = Laravel worker stopped unexpectedly
 
 [log]
-type = console
+type = ${WORKER_LOG_TYPE,,}
+path = ${WORKER_LOG_PATH%/}/${WORKER_LOG_FILE}
 prefix = [laravel-worker]
+timestamp = %Y-%m-%dT%H:%M.%S
+owner = ${NGINX_USER}:${NGINX_GROUP}
+mode = 640
+rotate = true
+lines_head = 1
+lines_tail = 5
 
 [env]
 HOME = /var/lib/nginx
